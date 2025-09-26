@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Семейные традиции и ценности в литературе 19 века</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Georgia', serif;
+        }
+
+        body {
+            background-color: #f8f5f0;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, #8b4513 0%, #a0522d 100%);
+            color: white;
+            text-align: center;
+            padding: 3rem 1rem;
+            margin-bottom: 2rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            font-style: italic;
+        }
+
+        .families-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            padding: 0 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .family-card {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+            height: 100%;
+        }
+
+        .family-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            border-color: #8b4513;
+        }
+
+        .family-card h2 {
+            color: #8b4513;
+            margin-bottom: 1rem;
+            text-align: center;
+            border-bottom: 2px solid #f0e6dc;
+            padding-bottom: 0.5rem;
+        }
+
+        .family-card p {
+            color: #666;
+            margin-bottom: 1rem;
+            font-style: italic;
+            min-height: 60px;
+        }
+
+        .book-info {
+            background: #f0e6dc;
+            padding: 0.5rem;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            margin-top: auto;
+        }
+
+        .family-page {
+            display: none;
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .active-page {
+            display: block;
+        }
+
+        .back-button {
+            background: #8b4513;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-bottom: 2rem;
+            font-size: 1rem;
+            transition: background 0.3s;
+        }
+
+        .back-button:hover {
+            background: #a0522d;
+        }
+
+        .tree-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-top: 1rem;
+        }
+
+        .family-tree {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 2rem 0;
+        }
+
+        .tree-level {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin: 1rem 0;
+            width: 100%;
+        }
+
+        .tree-node {
+            background: #8b4513;
+            color: white;
+            padding: 1rem;
+            border-radius: 5px;
+            text-align: center;
+            min-width: 200px;
+            position: relative;
+        }
+
+        .tree-node::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 20px;
+            background: #8b4513;
+        }
+
+        .tree-connector {
+            width: 2px;
+            height: 20px;
+            background: #8b4513;
+            margin: 0 auto;
+        }
+
+        .character-card {
+            background: #f8f5f0;
+            border-left: 4px solid #8b4513;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 5px 5px 0;
+        }
+
+        .character-card h3 {
+            color: #8b4513;
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .quote {
+            background: #fff;
+            border-left: 3px solid #d4a76a;
+            padding: 1rem;
+            margin: 1rem 0;
+            font-style: italic;
+            color: #555;
+            border-radius: 0 5px 5px 0;
+        }
+
+        .family-description {
+            background: #e8f4f8;
+            padding: 1.5rem;
+            border-radius: 5px;
+            margin: 1rem 0;
+            font-size: 1.1rem;
+        }
+
+        @media (max-width: 768px) {
+            .families-grid {
+                grid-template-columns: 1fr;
+                padding: 0 1rem;
+            }
+            
+            .tree-level {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .family-page {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Главная страница -->
+    <div id="main-page" class="active-page">
+        <header>
+            <h1>Семейные традиции и ценности</h1>
+            <div class="subtitle">в художественной литературе второй половины XIX века</div>
+        </header>
+
+        <div class="families-grid">
+            <!-- Преступление и наказание -->
+            <div class="family-card" onclick="showFamily('marmeladov')">
+                <h2>Семья Мармеладовых</h2>
+                <p>Трагедия семьи на социальном дне Петербурга</p>
+                <div class="book-info">
+                    <strong>Произведение:</strong> "Преступление и наказание"<br>
+                    <strong>Автор:</strong> Ф.М. Достоевский (1866)
+                </div>
+            </div>
+
+            <div class="family-card" onclick="showFamily('raskolnikov')">
+                <h2>Семья Раскольниковых</h2>
+                <p>Мать и сестра главного героя, их жертвенная любовь</p>
+                <div class="book-info">
+                    <strong>Произведение:</strong> "Преступление и наказание"<br>
+                    <strong>Автор:</strong> Ф.М. Достоевский
+                </div>
+            </div>
+
+            <!-- Война и мир -->
+            <div class="family-card" onclick="showFamily('rostov')">
+                <h2>Семья Ростовых</h2>
+                <p>Идеал патриархальной дворянской семьи с теплой атмосферой</p>
+                <div class="book-info">
+                    <strong>Произведение:</strong> "Война и мир"<br>
+                    <strong>Автор:</strong> Л.Н. Толстой (1863-1869)
+                </div>
+            </div>
+
+            <div class="family-card" onclick="showFamily('bolkonsky')">
+                <h2>Семья Болконских</h2>
+                <p>Аристократическая семья с строгими принципами и интеллектом</p>
+                <div class="book-info">
+                    <strong>Произведение:</strong> "Война и мир"<br>
+                    <strong>Автор:</strong> Л.Н. Толстой
+                </div>
+            </div>
+
+            <div class="family-card" onclick="showFamily('kuragin')">
+                <h2>Семья Курагиных</h2>
+                <p>Карьеристская и расчетливая аристократическая семья</p>
+                <div class="book-info">
+                    <strong>Произведение:</strong> "Война и мир"<br>
+                    <strong>Автор:</strong> Л.Н. Толстой
+                </div>
+            </div>
+
+            <!-- Отцы и дети -->
+            <div class="family-card" onclick="showFamily('kirsanov')">
+                <h2>Семья Кирсановых</h2>
+                <p>Конфликт поколений в дворянской семье</p>
+                <div class="book-info">
+                    <strong>Произведение:</strong> "Отцы и дети"<br>
+                    <strong>Автор:</strong> И.С. Тургенев (1862)
+                </div>
+            </div>
+
+            <div class="family-card" onclick="showFamily('bazarov')">
+                <h2>Семья Базаровых</h2>
+                <p>Простая семья разночинцев, любящие родители</p>
+                <div class="book-info">
+                    <strong>Произведение:</strong> "Отцы и дети"<br>
+                    <strong>Автор:</strong> И.С. Тургенев
+                </div>
+            </div>
+
+            <!-- Гроза -->
+            <div class="family-card" onclick="showFamily('kabanova')">
+                <h2>Семья Кабановых</h2>
+                <p>Купеческая семья под властью деспотичной матери</p>
+                <div class="book-info">
+                    <strong>Произведение:</strong> "Гроза"<br>
+                    <strong>Автор:</strong> А.Н. Островский (1859)
+                </div>
+            </div>
+
+            <!-- Анна Каренина -->
+            <div class="family-card" onclick="showFamily('karenin')">
+                <h2>Семья Карениных</h2>
+                <p>Благополучная на поверхности, но трагическая внутри семья</p>
+                <div class="book-info">
+                    <strong>Произведение:</strong> "Анна Каренина"<br>
+                    <strong>Автор:</strong> Л.Н. Толстой (1873-1877)
+                </div>
+            </div>
+
+            <div class="family-card" onclick="showFamily('oblonsky')">
+                <h2>Семья Облонских</h2>
+                <p>Семья в кризисе из-за измены и поиска нового уклада</p>
+                <div class="book-info">
+                    <strong>Произведение:</strong> "Анна Каренина"<br>
+                    <strong>Автор:</strong> Л.Н. Толстой
+                </div>
+            </div>
+            <div class="family-card" onclick="showFamily('oblomov')">
+    <h2>Семья Обломовых</h2>
+    <p>Патриархальная семья с культом покоя и бездействия</p>
+    <div class="book-info">
+        <strong>Произведение:</strong> "Обломов"<br>
+        <strong>Автор:</strong> И.А. Гончаров (1859)
+    </div>
+</div>
+
+<div class="family-card" onclick="showFamily('shtoltz')">
+    <h2>Семья Штольцев</h2>
+    <p>Немецкая деловитость vs русская мечтательность</p>
+    <div class="book-info">
+        <strong>Произведение:</strong> "Обломов"<br>
+        <strong>Автор:</strong> И.А. Гончаров
+    </div>
+</div>
+
+<div class="family-card" onclick="showFamily('karamazov')">
+    <h2>Семья Карамазовых</h2>
+    <p>Отец и четыре сына с разными мировоззрениями</p>
+    <div class="book-info">
+        <strong>Произведение:</strong> "Братья Карамазовы"<br>
+        <strong>Автор:</strong> Ф.М. Достоевский (1880)
+    </div>
+</div>
+
+<div class="family-card" onclick="showFamily('epanchin')">
+    <h2>Семья Епанчиных</h2>
+    <p>Аристократическая семья в поиске достойных партий</p>
+    <div class="book-info">
+        <strong>Произведение:</strong> "Идиот"<br>
+        <strong>Автор:</strong> Ф.М. Достоевский (1869)
+    </div>
+</div>
+
+<div class="family-card" onclick="showFamily('myshkin')">
+    <h2>Семья Мышкиных</h2>
+    <p>Древний род, представленный "идиотом"-князем</p>
+    <div class="book-info">
+        <strong>Произведение:</strong> "Идиот"<br>
+        <strong>Автор:</strong> Ф.М. Достоевский
+    </div>
+</div>
+        </div>
+    </div>
+
+    <!-- Страница семьи Мармеладовых -->
+    <div id="marmeladov-page" class="family-page">
+        <button class="back-button" onclick="showMainPage()">← Назад к списку семей</button>
+        <h1>Семья Мармеладовых</h1>
+        <div class="family-description">
+            <strong>Произведение:</strong> "Преступление и наказание" Ф.М. Достоевского (1866)<br>
+            <strong>Тип семьи:</strong> Разрушенная городская семья на социальном дне<br>
+            <strong>Семейные ценности:</strong> Жертвенность, христианское смирение, взаимная вина
+        </div>
+        
+        <div class="tree-container">
+            <h2>Семейное древо</h2>
+            <div class="family-tree">
+                <div class="tree-level">
+                    <div class="tree-node">
+                        <strong>Семен Захарыч Мармеладов</strong><br>
+                        Глава семьи (номинальный)
+                    </div>
+                </div>
+                <div class="tree-connector"></div>
+                <div class="tree-level">
+                    <div class="tree-node">
+                        <strong>Катерина Ивановна</strong><br>
+                        Вторая жена
+                    </div>
+                    <div class="tree-node">
+                        <strong>Соня Мармеладова</strong><br>
+                        Дочь от первого брака
+                    </div>
+                </div>
+                <div class="tree-connector"></div>
+                <div class="tree-level">
+                    <div class="tree-node">
+                        <strong>Дети Катерины Ивановны</strong><br>
+                        (3 ребенка)
+                    </div>
+                </div>
+            </div>
+            
+            <h2>Роли в семье и семейные отношения</h2>
+            
+            <div class="character-card">
+                <h3>Семен Захарыч Мармеладов</h3>
+                <p><strong>Роль в семье:</strong> Номинальный глава, потерявший авторитет</p>
+                <p><strong>Отношения в семье:</strong> Чувствует вину перед женой и детьми, но не может изменить ситуацию. Его пьянство — причина бедствий семьи.</p>
+                <div class="quote">"Ведь надобно же, чтобы всякому человеку хоть куда-нибудь можно было пойти... иначе я, может быть, и сам бы пропал..."</div>
+            </div>
+
+            <div class="character-card">
+                <h3>Катерина Ивановна</h3>
+                <p><strong>Роль в семье:</strong> Фактическая глава в условиях кризиса</p>
+                <p><strong>Отношения в семье:</strong> Гордая женщина, вынужденная мириться с унижениями. Видит в семье последнее пристанище, но не может справиться с бедностью.</p>
+                <div class="quote">"Детей бросила! Приютила! И вот благодарность!"</div>
+            </div>
+
+            <div class="character-card">
+                <h3>Софья Семеновна (Соня)</h3>
+                <p><strong>Роль в семье:</strong> Жертвенная спасительница</p>
+                <p><strong>Отношения в семье:</strong> Ради семьи идет на панель. Ее жертва — крайняя мера спасения близких от голодной смерти.</p>
+                <div class="quote">"Что же бы я без них-то делала? Что бы с ними было?"</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Страница семьи Раскольниковых -->
+    <div id="raskolnikov-page" class="family-page">
+        <button class="back-button" onclick="showMainPage()">← Назад к списку семей</button>
+        <h1>Семья Раскольниковых</h1>
+        <div class="family-description">
+            <strong>Произведение:</strong> "Преступление и наказание" Ф.М. Достоевского<br>
+            <strong>Тип семьи:</strong> Провинциальная дворянская семья<br>
+            <strong>Семейные ценности:</strong> Жертвенная любовь, поддержка, образование детей
+        </div>
+        
+        <div class="tree-container">
+            <h2>Семейное древо</h2>
+            <div class="family-tree">
+                <div class="tree-level">
+                    <div class="tree-node">
+                        <strong>Пульхерия Александровна</strong><br>
+                        Мать, вдова
+                    </div>
+                </div>
+                <div class="tree-connector"></div>
+                <div class="tree-level">
+                    <div class="tree-node">
+                        <strong>Родион Раскольников</strong><br>
+                        Сын
+                    </div>
+                    <div class="tree-node">
+                        <strong>Авдотья (Дуня) Раскольникова</strong><br>
+                        Дочь
+                    </div>
+                </div>
+            </div>
+            
+            <h2>Роли в семье и семейные отношения</h2>
+            
+            <div class="character-card">
+                <h3>Пульхерия Александровна Раскольникова</h3>
+                <p><strong>Роль в семье:</strong> Жертвенная мать</p>
+                <p><strong>Отношения в семье:</strong> Живет ради детей, готова на любые лишения для их благополучия. Видит в Родионе надежду семьи.</p>
+                <div class="quote">"Ты у нас один, ты наша надежда, наше упование..."</div>
+            </div>
+
+            <div class="character-card">
+                <h3>Родион Раскольников</h3>
+                <p><strong>Роль в семье:</strong> Объект жертвенной любви</p>
+                <p><strong>Отношения в семье:</strong> Чувствует груз ответственности перед матерью и сестрой. Его теория — попытка оправдать ожидания семьи.</p>
+                <div class="quote">"Не хочу я вашей жертвы, Дунечка, не хочу, мамаша!"</div>
+            </div>
+
+            <div class="character-card">
+                <h3>Авдотья Романовна (Дуня)</h3>
+                <p><strong>Роль в семье:</strong> Защитница семьи</p>
+                <p><strong>Отношения в семье:</strong> Готова на брак по расчету, чтобы спасти брата и мать от бедности. Сильная духом, принимает трудные решения.</p>
+                <div class="quote">"Я выхожу замуж не для себя одной, а для брата и для матери..."</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Страница семьи Ростовых -->
+    <div id="rostov-page" class="family-page">
+        <button class="back-button" onclick="showMainPage()">← Назад к списку семей</button>
+        <h1>Семья Ростовых</h1>
+        <div class="family-description">
+            <strong>Произведение:</strong> "Война и мир" Л.Н. Толстого (1863-1869)<br>
+            <strong>Тип семьи:</strong> Идеальная патриархальная дворянская семья<br>
+            <strong>Семейные ценности:</strong> Эмоциональная близость, гостеприимство, патриотизм
+        </div>
+        
+        <div class="tree-container">
+            <h2>Семейное древо</h2>
+            <div class="family-tree">
+                <div class="tree-level">
+                    <div class="tree-node">
+                        <strong>Граф Илья Андреевич</strong><br>
+                        Отец
+                    </div>
+                    <div class="tree-node">
+                        <strong>Графиня Наталья</strong><br>
+                        Мать
+                    </div>
+                </div>
+                <div class="tree-connector"></div>
+                <div class="tree-level">
+                    <div class="tree-node">
+                        <strong>Вера</strong><br>
+                        Старшая дочь
+                    </div>
+                    <div class="tree-node">
+                        <strong>Николай</strong><br>
+                        Старший сын
+                    </div>
+                    <div class="tree-node">
+                        <strong>Наташа</strong><br>
+                        Младшая дочь
+                    </div>
+                    <div class="tree-node">
+                        <strong>Петя</strong><br>
+                        Младший сын
+                    </div>
+                </div>
+                <div class="tree-connector"></div>
+                <div class="tree-level">
+                    <div class="tree-node">
+                        <strong>Соня</strong><br>
+                        Воспитанница
+                    </div>
+                </div>
+            </div>
+            
+            <h2>Роли в семье и семейные отношения</h2>
+            
+            <div class="character-card">
+                <h3>Граф Илья Андреевич Ростов</h3>
+                <p><strong>Роль в семье:</strong> Добрый, но безответственный глава</p>
+                <p><strong>Отношения в семье:</strong> Создает атмосферу любви и гостеприимства, но неспособен к практическому руководству, что приводит к разорению.</p>
+                <div class="quote">"Душенька, графиня, у нас бал, настоящий бал!"</div>
+            </div>
+
+            <div class="character-card">
+                <h3>Графиня Наталья Ростова</h3>
+                <p><strong>Роль в семье:</strong> Практичная хранительница очага</p>
+                <p><strong>Отношения в семье:</strong> Балансирует между мужем-мечтателем и реальными потребностями семьи. Заботится о будущем детей.</p>
+            </div>
+
+            <div class="character-card">
+                <h3>Наташа Ростова</h3>
+                <p><strong>Роль в семье:</strong> Эмоциональный центр семьи</p>
+                <p><strong>Отношения в семье:</strong> Естественность и жизнерадостность Наташи определяют атмосферу в доме. Все члены семьи ориентируются на ее эмоции.</p>
+                <div class="quote">"Мама, он сделал предложение! Мама!"</div>
+            </div>
+
+            <div class="character-card">
+                <h3>Соня</h3>
+                <p><strong>Роль в семье:</strong> Преданная воспитанница</p>
+                <p><strong>Отношения в семье:</strong> Живет в тени кровных членов семьи. Ее жертвенная любовь к Николаю — проявление благодарности за приют.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Страница семьи Болконских -->
+    <div id="bolkonsky-page" class="family-page">
+        <button class="back-button" onclick="showMainPage()">← Назад к списку семей</button>
+        <h1>Семья Болконских</h1>
+        <div class="family-description">
+            <strong>Произведение:</strong> "Война и мир" Л.Н. Толстого<br>
+            <strong>Тип семьи:</strong> Аристократическая семья с культом разума и долга<br>
+            <strong>Семейные ценности:</strong> Разум выше чувств, долг перед отечеством, порядок
+        </div>
+        
+        <div class="tree-container">
+            <h2>Семейное древо</h2>
+            <div class="family-tree">
+                <div class="tree-level">
+                    <div class="tree-node">
+                        <strong>Князь Николай Андреевич</strong><br>
+                        Отец, глава семьи
+                    </div>
+                </div>
+                <div class="tree-connector"></div>
+                <div class="tree-level">
+                    <div class="tree-node">
+                        <strong>Князь Андрей</strong><br>
+                        Сын
+                    </div>
+                    <div class="tree-node">
+                        <strong>Княжна Марья</strong><br>
+                        Дочь
+                    </div>
+                </div>
+            </div>
+            
+            <h2>Роли в семье и семейные отношения</h2>
+            
+            <div class="character-card">
+                <h3>Князь Николай Андреевич Болконский</h3>
+                <p><strong>Роль в семье:</strong> Деспотичный глава и воспитатель</p>
+                <p><strong>Отношения в семье:</strong> Видит в детях продолжение себя. Его суровость — форма заботы, попытка подготовить детей к жизненным трудностям.</p>
+                <div class="quote">"Ум имей, а глупости не делай. Запомни это раз и навсегда."</div>
+            </div>
+
+            <div class="character-card">
+                <h3>Князь Андрей Болконский</h3>
+                <p><strong>Роль в семье:</strong> Продолжатель фамилии</p>
+                <p><strong>Отношения в семье:</strong> Уважает отца, но стремится к самостоятельности. Его поиски смысла жизни — реакция на отцовское воспитание.</p>
+                <div class="quote">"Я живу для славы, для того, чтобы меня любили..."</div>
+            </div>
+
+            <div class="character-card">
+                <h3>Княжна Марья Болконская</h3>
+                <p><strong>Роль в семье:</strong> Покорная дочь и хранительница традиций</p>
+                <p><strong>Отношения в семье:</strong> Принимает отцовскую деспотию как проявление любви. Ее религиозность — способ выжить в жестких семейных рамках.</p>
+                <div class="quote">"Я желаю одного — исполнить волю божию и волю отца."</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Страница семьи Кирсановых -->
+    <div id="kirsanov-page" class="family-page">
+        <button class="back-button" onclick="showMainPage()">← Назад к списку семей</button>
+        <h1>Семья Кирсановых</h1>
+        <div class="family-description">
+            <strong>Произведение:</strong> "Отцы и дети" И.С. Тургенева (1862)<br>
+            <strong>Тип семьи:</strong> Дворянская семья в эпоху социальных перемен<br>
+            <strong>Семейные ценности:</strong> Конфликт традиционных устоев и новых идей
+        </div>
+        
+        <div class="tree-container">
+            <h2>Семейное древо</h2>
+            <div class="family-tree">
+                <div class="tree-level">
+                    <div class="tree-node">
+                        <strong>Николай Петрович</strong><br>
+                        Отец, помещик
+                    </div>
+                </div>
+                <div class="tree-connector"></div>
+                <div class="tree-level">
+                    <div class="tree-node">
+                        <strong>Аркадий Николаевич</strong><br>
+                        Сын
+                    </div>
+                </div>
+                <div class="tree-connector"></div>
+                <div class="tree-level">
+                    <div class="tree-node">
+                        <strong>Павел Петрович</strong><br>
+                        Дядя, брат Николая
+                    </div>
+                </div>
+            </div>
+            
+            <h2>Роли в семье и семейные отношения</h2>
+            
+            <div class="character-card">
+                <h3>Николай Петрович Кирсанов</h3>
+                <p><strong>Роль в семье:</strong> Либеральный отец, ищущий компромисс</p>
+                <p><strong>Отношения в семье:</strong> Стремится понять сына нового поколения. Его связь с Фенечкой — попытка создать новую, более естественную семью.</p>
+                <div class="quote">"Я стараюсь стать в уровень с современными требованиями."</div>
+            </div>
+
+            <div class="character-card">
+                <h3>Аркадий Кирсанов</h3>
+                <p><strong>Роль в семье:</strong> Посредник между поколениями</p>
+                <p><strong>Отношения в семье:</strong> Испытывает раздвоенность между нигилистическими идеями и привязанностью к семейным ценностям.</p>
+            </div>
+
+            <div class="character-card">
+                <h3>Павел Петрович Кирсанов</h3>
+                <p><strong>Роль в семье:</strong> Хранитель семейных традиций</p>
+                <p><strong>Отношения в семье:</strong> Видит в нигилизме угрозу семейным устоям. Его принципиальность — защита привычного мира.</p>
+                <div class="quote">"Мы, люди старого века, мы полагаем, что без принсипов... шагу ступить нельзя."</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript для переключения страниц -->
+    <script>
+        function showFamily(familyId) {
+            // Скрываем все страницы
+            const allPages = document.querySelectorAll('div[id$="-page"], #main-page');
+            allPages.forEach(page => {
+                page.classList.remove('active-page');
+                page.style.display = 'none';
+            });
+            
+            // Показываем выбранную страницу семьи
+            const familyPage = document.getElementById(familyId + '-page');
+            if (familyPage) {
+                familyPage.style.display = 'block';
+                familyPage.classList.add('active-page');
+            } else {
+                // Если страницы нет, показываем главную
+                showMainPage();
+                alert('Страница для этой семьи скоро будет добавлена!');
+            }
+        }
+
+        function showMainPage() {
+            // Скрываем все страницы
+            const allPages = document.querySelectorAll('div[id$="-page"], #main-page');
+            allPages.forEach(page => {
+                page.classList.remove('active-page');
+                page.style.display = 'none';
+            });
+            
+            // Показываем главную страницу
+            document.getElementById('main-page').style.display = 'block';
+            document.getElementById('main-page').classList.add('active-page');
+        }
+
+        // Обработчики для всех карточек
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.family-card');
+            cards.forEach(card => {
+                card.addEventListener('click', function() {
+                    const familyId = this.getAttribute('onclick').match(/showFamily\('([^']+)'\)/)[1];
+                    showFamily(familyId);
+                });
+            });
+        });
+    </script>
+<!-- Страница семьи Курагиных -->
+<div id="kuragin-page" class="family-page">
+    <button class="back-button" onclick="showMainPage()">← Назад к списку семей</button>
+    <h1>Семья Курагиных</h1>
+    <div class="family-description">
+        <strong>Произведение:</strong> "Война и мир" Л.Н. Толстого<br>
+        <strong>Тип семьи:</strong> Расчетливая аристократическая семья<br>
+        <strong>Семейные ценности:</strong> Карьеризм, выгодные браки, социальный статус
+    </div>
+    
+    <div class="tree-container">
+        <h2>Семейное древо</h2>
+        <div class="family-tree">
+            <div class="tree-level">
+                <div class="tree-node">
+                    <strong>Князь Василий Курагин</strong><br>
+                    Отец, карьерист
+                </div>
+            </div>
+            <div class="tree-connector"></div>
+            <div class="tree-level">
+                <div class="tree-node">
+                    <strong>Ипполит Курагин</strong><br>
+                    Старший сын
+                </div>
+                <div class="tree-node">
+                    <strong>Анатоль Курагин</strong><br>
+                    Младший сын
+                </div>
+                <div class="tree-node">
+                    <strong>Элен Курагина</strong><br>
+                    Дочь
+                </div>
+            </div>
+        </div>
+        
+        <h2>Роли в семье и семейные отношения</h2>
+        
+        <div class="character-card">
+            <h3>Князь Василий Курагин</h3>
+            <p><strong>Роль в семье:</strong> Расчетливый глава-манипулятор</p>
+            <p><strong>Отношения в семье:</strong> Воспринимает детей как инструменты для карьеры и обогащения. Устраивает их браки по расчету.</p>
+            <div class="quote">"Мои дети - обуза моего существования... кроме беспокойства, ничего не вижу."</div>
+        </div>
+
+        <div class="character-card">
+            <h3>Элен Курагина</h3>
+            <p><strong>Роль в семье:</strong> "Дорогой товар" на брачном рынке</p>
+            <p><strong>Отношения в семье:</strong> Усвоила отцовские принципы расчета. Ее брак с Пьером - чисто деловая сделка.</p>
+            <div class="quote">"Я не такая дура, чтобы иметь детей."</div>
+        </div>
+
+        <div class="character-card">
+            <h3>Анатоль Курагин</h3>
+            <p><strong>Роль в семье:</strong> Проблемный сын, источник расходов</p>
+            <p><strong>Отношения в семье:</strong> Отец постоянно выплачивает его долги. Семья покрывает его скандалы ради сохранения репутации.</p>
+        </div>
+    </div>
+</div>
+<!-- Страница семьи Базаровых -->
+<div id="bazarov-page" class="family-page">
+    <button class="back-button" onclick="showMainPage()">← Назад к списку семей</button>
+    <h1>Семья Базаровых</h1>
+    <div class="family-description">
+        <strong>Произведение:</strong> "Отцы и дети" И.С. Тургенева<br>
+        <strong>Тип семьи:</strong> Простая разночинская семья<br>
+        <strong>Семейные ценности:</strong> Традиционная любовь, преданность, простота отношений
+    </div>
+    
+    <div class="tree-container">
+        <h2>Семейное древо</h2>
+        <div class="family-tree">
+            <div class="tree-level">
+                <div class="tree-node">
+                    <strong>Василий Иванович Базаров</strong><br>
+                    Отец, уездный лекарь
+                </div>
+                <div class="tree-node">
+                    <strong>Арина Власьевна Базарова</strong><br>
+                    Мать
+                </div>
+            </div>
+            <div class="tree-connector"></div>
+            <div class="tree-level">
+                <div class="tree-node">
+                    <strong>Евгений Васильевич Базаров</strong><br>
+                    Сын
+                </div>
+            </div>
+        </div>
+        
+        <h2>Роли в семье и семейные отношения</h2>
+        
+        <div class="character-card">
+            <h3>Василий Иванович Базаров</h3>
+            <p><strong>Роль в семье:</strong> Гордый отец, преданный семьянин</p>
+            <p><strong>Отношения в семье:</strong> Безмерно гордится сыном, но скрывает чувства из-за разницы во взглядах. Старается быть современным.</p>
+            <div class="quote">"Для меня нет выше наслаждения, как видеть тебя, слышать твой голос..."</div>
+        </div>
+
+        <div class="character-card">
+            <h3>Арина Власьевна Базарова</h3>
+            <p><strong>Роль в семье:</strong> Любящая, тревожная мать</p>
+            <p><strong>Отношения в семье:</strong> Обожает сына, но побаивается его нигилизма. Ее любовь - традиционная, безграничная материнская любовь.</p>
+            <div class="quote">"Енюша, голубчик ты мой!"</div>
+        </div>
+
+        <div class="character-card">
+            <h3>Евгений Базаров</h3>
+            <p><strong>Роль в семье:</strong> Сын, стремящийся к дистанции</p>
+            <p><strong>Отношения в семье:</strong> Скрывает теплые чувства к родителям под маской нигилизма. Его отчуждение - защита от "глупой" сентиментальности.</p>
+            <div class="quote">"Люди, что деревья в лесу; ни один ботаник не станет заниматься каждою отдельною березой."</div>
+        </div>
+    </div>
+</div>
+<!-- Страница семьи Кабановых -->
+<div id="kabanova-page" class="family-page">
+    <button class="back-button" onclick="showMainPage()">← Назад к списку семей</button>
+    <h1>Семья Кабановых</h1>
+    <div class="family-description">
+        <strong>Произведение:</strong> "Гроза" А.Н. Островского (1859)<br>
+        <strong>Тип семьи:</strong> Купеческая семья под деспотичной властью<br>
+        <strong>Семейные ценности:</strong> Патриархальная тирания, лицемерие, подавление воли
+    </div>
+    
+    <div class="tree-container">
+        <h2>Семейное древо</h2>
+        <div class="family-tree">
+            <div class="tree-level">
+                <div class="tree-node">
+                    <strong>Марфа Игнатьевна Кабанова (Кабаниха)</strong><br>
+                    Мать, глава семьи
+                </div>
+            </div>
+            <div class="tree-connector"></div>
+            <div class="tree-level">
+                <div class="tree-node">
+                    <strong>Тихон Иванович Кабанов</strong><br>
+                    Сын
+                </div>
+                <div class="tree-node">
+                    <strong>Катерина</strong><br>
+                    Невестка (жена Тихона)
+                </div>
+            </div>
+            <div class="tree-connector"></div>
+            <div class="tree-level">
+                <div class="tree-node">
+                    <strong>Варвара</strong><br>
+                    Дочь
+                </div>
+            </div>
+        </div>
+        
+        <h2>Роли в семье и семейные отношения</h2>
+        
+        <div class="character-card">
+            <h3>Марфа Игнатьевна Кабанова (Кабаниха)</h3>
+            <p><strong>Роль в семье:</strong> Деспотичная глава семьи</p>
+            <p><strong>Отношения в семье:</strong> Унижает детей и невестку под видом заботы. Видит в семье поле для утверждения своей власти.</p>
+            <div class="quote">"Детки почем знают? Родители о них и живучи заботятся."</div>
+        </div>
+
+        <div class="character-card">
+            <h3>Тихон Кабанов</h3>
+            <p><strong>Роль в семье:</strong> Покорный сын, безвольный муж</p>
+            <p><strong>Отношения в семье:</strong> Раздавлен властью матери. Не способен защитить жену, ищет спасения в пьянстве.</p>
+            <div class="quote">"Да я, маменька, и не хочу своей волей жить. Где уж мне своей волей жить!"</div>
+        </div>
+
+        <div class="character-card">
+            <h3>Катерина</h3>
+            <p><strong>Роль в семье:</strong> Жертва семейной тирании</p>
+            <p><strong>Отношения в семье:</strong> Чужая в семье Кабановых. Ее душа задыхается в атмосфере лжи и притворства.</p>
+            <div class="quote">"Что дома, что в людях - все равно, точно я горю, а они меня в руки взяли."</div>
+        </div>
+
+        <div class="character-card">
+            <h3>Варвара</h3>
+            <p><strong>Роль в семье:</strong> Приспособленка, ищущая выход</p>
+            <p><strong>Отношения в семье:</strong> Научилась лицемерить и обманывать мать ради выживания. В конечном счете сбегает из семьи.</p>
+            <div class="quote">"А по-моему, делай что хочешь, только бы шито да крыто было."</div>
+        </div>
+    </div>
+</div>
+<!-- Страница семьи Карениных -->
+<div id="karenin-page" class="family-page">
+    <button class="back-button" onclick="showMainPage()">← Назад к списку семей</button>
+    <h1>Семья Карениных</h1>
+    <div class="family-description">
+        <strong>Произведение:</strong> "Анна Каренина" Л.Н. Толстого (1873-1877)<br>
+        <strong>Тип семьи:</strong> Формально-благополучная аристократическая семья<br>
+        <strong>Семейные ценности:</strong> Внешнее благополучие, долг, репутация
+    </div>
+    
+    <div class="tree-container">
+        <h2>Семейное древо</h2>
+        <div class="family-tree">
+            <div class="tree-level">
+                <div class="tree-node">
+                    <strong>Алексей Александрович Каренин</strong><br>
+                    Муж, чиновник
+                </div>
+                <div class="tree-node">
+                    <strong>Анна Аркадьевна Каренина</strong><br>
+                    Жена
+                </div>
+            </div>
+            <div class="tree-connector"></div>
+            <div class="tree-level">
+                <div class="tree-node">
+                    <strong>Сережа Каренин</strong><br>
+                    Сын
+                </div>
+            </div>
+        </div>
+        
+        <h2>Роли в семье и семейные отношения</h2>
+        
+        <div class="character-card">
+            <h3>Алексей Александрович Каренин</h3>
+            <p><strong>Роль в семье:</strong> Формальный глава, чиновник в семье</p>
+            <p><strong>Отношения в семье:</strong> Воспринимает семью как социальный институт. Его главная забота - соблюдение приличий и репутация.</p>
+            <div class="quote">"Я предупреждал вас о последствиях, которые будет иметь нарушение супружеского долга."</div>
+        </div>
+
+        <div class="character-card">
+            <h3>Анна Каренина</h3>
+            <p><strong>Роль в семье:</strong> Несостоявшаяся мать и жена</p>
+            <p><strong>Отношения в семье:</strong> Чувствует себя в клетке семейных условностей. Ее любовь к Вронскому - бунт против фальши семейной жизни.</p>
+            <div class="quote">"Мой муж... это не человек, это министерская машина."</div>
+        </div>
+
+        <div class="character-card">
+            <h3>Сережа Каренин</h3>
+            <p><strong>Роль в семье:</strong> Жертва семейного разлада</p>
+            <p><strong>Отношения в семье:</strong> Разрывается между отцом и матерью. Его образ - символ того, что страдает в первую очередь при распаде семьи.</p>
+        </div>
+    </div>
+</div>
+<!-- Страница семьи Обломовых -->
+<div id="oblomov-page" class="family-page">
+    <button class="back-button" onclick="showMainPage()">← Назад к списку семей</button>
+    <h1>Семья Обломовых</h1>
+    <div class="family-description">
+        <strong>Произведение:</strong> "Обломов" И.А. Гончарова (1859)<br>
+        <strong>Тип семьи:</strong> Патриархальная помещичья семья<br>
+        <strong>Семейные ценности:</strong> Покой, бездействие, сохранение традиций
+    </div>
+    
+    <div class="tree-container">
+        <h2>Семейное древо</h2>
+        <div class="family-tree">
+            <div class="tree-level">
+                <div class="tree-node">
+                    <strong>Илья Иванович Обломов</strong><br>
+                    Отец
+                </div>
+                <div class="tree-node">
+                    <strong>Мать Обломова</strong><br>
+                    Мать
+                </div>
+            </div>
+            <div class="tree-connector"></div>
+            <div class="tree-level">
+                <div class="tree-node">
+                    <strong>Илья Ильич Обломов</strong><br>
+                    Сын
+                </div>
+            </div>
+        </div>
+        
+        <h2>Роли в семье и семейные отношения</h2>
+        
+        <div class="character-card">
+            <h3>Родители Обломова</h3>
+            <p><strong>Роль в семье:</strong> Создатели "обломовщины"</p>
+            <p><strong>Отношения в семье:</strong> Воспитывают сына в атмосфере покоя и безделья. Их главный принцип - "не трогать, пусть растет как растет".</p>
+            <div class="quote">"Обломовка была для них идеалом жизни, который перешел и к их сыну."</div>
+        </div>
+
+        <div class="character-card">
+            <h3>Илья Ильич Обломов</h3>
+            <p><strong>Роль в семье:</strong> Продукт семейного воспитания</p>
+            <p><strong>Отношения в семье:</strong> Унаследовал от родителей страх перед жизнью и стремление к покою. Обломовщина - прямое следствие семейного уклада.</p>
+            <div class="quote">"Лежанье у Ильи Ильича не было ни необходимостью, ни случайностью... это было его нормальным состоянием."</div>
+        </div>
+    </div>
+</div>
+<!-- Страница семьи Штольцев -->
+<div id="shtoltz-page" class="family-page">
+    <button class="back-button" onclick="showMainPage()">← Назад к списку семей</button>
+    <h1>Семья Штольцев</h1>
+    <div class="family-description">
+        <strong>Произведение:</strong> "Обломов" И.А. Гончарова<br>
+        <strong>Тип семьи:</strong> Смешанная русско-немецкая семья<br>
+        <strong>Семейные ценности:</strong> Труд, образование, практицизм
+    </div>
+    
+    <div class="tree-container">
+        <h2>Семейное древо</h2>
+        <div class="family-tree">
+            <div class="tree-level">
+                <div class="tree-node">
+                    <strong>Иван Богданович Штольц</strong><br>
+                    Отец, немец
+                </div>
+                <div class="tree-node">
+                    <strong>Мать Штольца</strong><br>
+                    Мать, русская
+                </div>
+            </div>
+            <div class="tree-connector"></div>
+            <div class="tree-level">
+                <div class="tree-node">
+                    <strong>Андрей Иванович Штольц</strong><br>
+                    Сын
+                </div>
+            </div>
+        </div>
+        
+        <h2>Роли в семье и семейные отношения</h2>
+        
+        <div class="character-card">
+            <h3>Иван Богданович Штольц</h3>
+            <p><strong>Роль в семье:</strong> Практичный воспитатель</p>
+            <p><strong>Отношения в семье:</strong> Прививает сыну немецкую аккуратность и трудолюбие. Его методы воспитания - антипод обломовским.</p>
+            <div class="quote">"Труд есть образ, содержание, стихия и цель жизни."</div>
+        </div>
+
+        <div class="character-card">
+            <h3>Мать Штольца</h3>
+            <p><strong>Роль в семье:</strong> Русская душа в немецкой семье</p>
+            <p><strong>Отношения в семье:</strong> Балансирует между немецкой практичностью мужа и русской мечтательностью. Прививает сыну любовь к искусству.</p>
+        </div>
+
+        <div class="character-card">
+            <h3>Андрей Штольц</h3>
+            <p><strong>Роль в семье:</strong> Синтез двух культур</p>
+            <p><strong>Отношения в семье:</strong> Впитал лучшее от обоих родителей: практицизм отца и духовность матери. Стал антиподом Обломова.</p>
+            <div class="quote">"Он шел твердо, бодро; жил по бюджету, стараясь тратить каждый день, как каждый рубль."</div>
+        </div>
+    </div>
+</div>
+<!-- Страница семьи Мышкиных -->
+<div id="myshkin-page" class="family-page">
+    <button class="back-button" onclick="showMainPage()">← Назад к списку семей</button>
+    <h1>Семья Мышкиных</h1>
+    <div class="family-description">
+        <strong>Произведение:</strong> "Идиот" Ф.М. Достоевского<br>
+        <strong>Тип семьи:</strong> Древний княжеский род на грани вымирания<br>
+        <strong>Семейные ценности:</strong> Честь рода, христианское смирение, доброта
+    </div>
+    
+    <div class="tree-container">
+        <h2>Семейное древо</h2>
+        <div class="family-tree">
+            <div class="tree-level">
+                <div class="tree-node">
+                    <strong>Последние Мышкины</strong><br>
+                    Угасающий род
+                </div>
+            </div>
+            <div class="tree-connector"></div>
+            <div class="tree-level">
+                <div class="tree-node">
+                    <strong>Князь Лев Николаевич Мышкин</strong><br>
+                    Последний представитель
+                </div>
+            </div>
+        </div>
+        
+        <h2>Роли в семье и семейные отношения</h2>
+        
+        <div class="character-card">
+            <h3>Князь Лев Николаевич Мышкин</h3>
+            <p><strong>Роль в семье:</strong> Последний наследник древнего рода</p>
+            <p><strong>Отношения в семье:</strong> Воспитывался чужими людьми из-за болезни. Чувствует ответственность за честь фамилии, но лишен семейных связей.</p>
+            <div class="quote">"Я совсем почти не имел семьи и рос у чужих... Мне всегда хотелось кого-нибудь любить."</div>
+        </div>
+
+        <div class="character-card">
+            <h3>Род Мышкиных</h3>
+            <p><strong>Роль в семье:</strong> Исторический фон для героя</p>
+            <p><strong>Отношения в семье:</strong> Древний знатный род, пришедший в упадок. Князь Мышкин - последний представитель, что подчеркивает его одиночество.</p>
+            <div class="quote">"Князья Мышкины - один из древнейших родов России, теперь почти угасший."</div>
+        </div>
+    </div>
+</div>
+<!-- Страница семьи Епанчиных -->
+<div id="epanchin-page" class="family-page">
+    <button class="back-button" onclick="showMainPage()">← Назад к списку семей</button>
+    <h1>Семья Епанчиных</h1>
+    <div class="family-description">
+        <strong>Произведение:</strong> "Идиот" Ф.М. Достоевского (1869)<br>
+        <strong>Тип семьи:</strong> Аристократическая семья в поиске достойных партий<br>
+        <strong>Семейные ценности:</strong> Социальный статус, благопристойность, выгодные браки
+    </div>
+    
+    <div class="tree-container">
+        <h2>Семейное древо</h2>
+        <div class="family-tree">
+            <div class="tree-level">
+                <div class="tree-node">
+                    <strong>Генерал Епанчин</strong><br>
+                    Отец, глава семьи
+                </div>
+                <div class="tree-node">
+                    <strong>Елизавета Прокофьевна Епанчина</strong><br>
+                    Мать
+                </div>
+            </div>
+            <div class="tree-connector"></div>
+            <div class="tree-level">
+                <div class="tree-node">
+                    <strong>Александра Епанчина</strong><br>
+                    Старшая дочь
+                </div>
+                <div class="tree-node">
+                    <strong>Аделаида Епанчина</strong><br>
+                    Средняя дочь
+                </div>
+                <div class="tree-node">
+                    <strong>Аглая Епанчина</strong><br>
+                    Младшая дочь
+                </div>
+            </div>
+        </div>
+        
+        <h2>Роли в семье и семейные отношения</h2>
+        
+        <div class="character-card">
+            <h3>Генерал Епанчин</h3>
+            <p><strong>Роль в семье:</strong> Прагматичный глава семьи</p>
+            <p><strong>Отношения в семье:</strong> Заботится о социальном положении семьи. Его интересуют выгодные партии для дочерей.</p>
+        </div>
+
+        <div class="character-card">
+            <h3>Елизавета Прокофьевна Епанчина</h3>
+            <p><strong>Роль в семье:</strong> Эмоциональная мать</p>
+            <p><strong>Отношения в семье:</strong> Непосредственная и вспыльчивая, но искренне любящая мать. Беспокоится о счастье дочерей.</p>
+            <div class="quote">"Я мать, а вы забываете это! Я измучалась, ожидая их счастья!"</div>
+        </div>
+
+        <div class="character-card">
+            <h3>Аглая Епанчина</h3>
+            <p><strong>Роль в семье:</strong> Любимая младшая дочь</p>
+            <p><strong>Отношения в семье:</strong> Капризная и своевольная, но добрая в глубине души. Ее отношения с Мышкиным - центральный конфликт.</p>
+            <div class="quote">"Я хочу спасти вас и хочу, чтобы вы меня спасли!"</div>
+        </div>
+    </div>
+</div>
+<div id="karamazov-page" class="family-page">
+    <button class="back-button" onclick="showMainPage()">← Назад к списку семей</button>
+    <h1>Семья Карамазовых</h1>
+    <div class="family-description">
+        <strong>Произведение:</strong> "Братья Карамазовы" Ф.М. Достоевского (1880)<br>
+        <strong>Тип семьи:</strong> Дисфункциональная семья с глубокими конфликтами<br>
+        <strong>Семейные ценности:</strong> Отсутствие единых ценностей, борьба мировоззрений
+    </div>
+    
+    <div class="tree-container">
+        <h2>Семейное древо</h2>
+        <div class="family-tree">
+            <div class="tree-level">
+                <div class="tree-node">
+                    <strong>Федор Павлович Карамазов</strong><br>
+                    Отец
+                </div>
+            </div>
+            <div class="tree-connector"></div>
+            <div class="tree-level">
+                <div class="tree-node">
+                    <strong>Дмитрий Карамазов</strong><br>
+                    Старший сын
+                </div>
+                <div class="tree-node">
+                    <strong>Иван Карамазов</strong><br>
+                    Средний сын
+                </div>
+                <div class="tree-node">
+                    <strong>Алексей Карамазов</strong><br>
+                    Младший сын
+                </div>
+            </div>
+            <div class="tree-connector"></div>
+            <div class="tree-level">
+                <div class="tree-node">
+                    <strong>Смердяков</strong><br>
+                    Внебрачный сын
+                </div>
+            </div>
+        </div>
+        
+        <h2>Роли в семье и семейные отношения</h2>
+        
+        <div class="character-card">
+            <h3>Федор Павлович Карамазов</h3>
+            <p><strong>Роль в семье:</strong> Разрушитель семейных уз</p>
+            <p><strong>Отношения в семье:</strong> Циничный и сладострастный, он бросает детей на воспитание чужим людям. Его смерть становится центральным событием романа.</p>
+            <div class="quote">"Я всю жизнь лгал, даже когда говорил правду."</div>
+        </div>
+
+        <div class="character-card">
+            <h3>Дмитрий Карамазов</h3>
+            <p><strong>Роль в семье:</strong> Страстный бунтарь</p>
+            <p><strong>Отношения в семье:</strong> Конфликтует с отцом из-за денег и женщины. Его страсти ведут к трагедии.</p>
+            <div class="quote">"Широк человек, слишком даже широк, я бы сузил."</div>
+        </div>
+
+        <div class="character-card">
+            <h3>Иван Карамазов</h3>
+            <p><strong>Роль в семье:</strong> Интеллектуальный скептик</p>
+            <p><strong>Отношения в семье:</strong> Отстранен от семейных драм, но его идеи влияют на других. Борется с верой и безверием.</p>
+            <div class="quote">"Если бога нет, то все позволено."</div>
+        </div>
+
+        <div class="character-card">
+            <h3>Алексей Карамазов</h3>
+            <p><strong>Роль в семье:</strong> Духовный объединитель</p>
+            <p><strong>Отношения в семье:</strong> Пытается примирить братьев, становится духовным центром семьи. Воплощение христианской любви.</p>
+            <div class="quote">"Никто не может ничего сделать, пока не поймет, что он действительно всем должен."</div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
